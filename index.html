@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nutri App PRO</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI';
+      background: #eef2f7;
+      margin: 0;
+    }
+
+    header {
+      background: #2d6cdf;
+      color: white;
+      padding: 15px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #2d6cdf;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e4fb5;
+    }
+
+    .logout {
+      background: #ff4d4d;
+    }
+
+    .paciente {
+      padding: 10px;
+      background: #f7f9fc;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    pre {
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>Nutri App PRO</header>
+
+<!-- LOGIN -->
+<div id="login" class="container">
+  <div class="card">
+    <h2>Iniciar sesión</h2>
+    <input type="email" id="user" placeholder="Correo">
+    <input type="password" id="pass" placeholder="Contraseña">
+
+    <button onclick="login()">Entrar</button>
+    <button onclick="registrar()">Registrarse</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;" class="container">
+
+  <p id="usuarioTexto"></p>
+
+  <div class="grid">
+
+  <div class="card">
+    <h3>Total Pacientes</h3>
+    <h2 id="totalPacientes">0</h2>
+  </div>
+
+  <div class="card">
+    <h3>Pacientes Hoy</h3>
+    <h2 id="pacientesHoy">0</h2>
+  </div>
+
+  <div class="card">
+    <h3>Calorías Promedio</h3>
+    <h2 id="promedioCalorias">0</h2>
+  </div>
+
+</div>
+
+    <!-- FORM -->
+    <div class="card">
+      <h3>Nuevo paciente</h3>
+
+      <input type="text" id="nombre" placeholder="Nombre">
+      <input type="number" id="peso" placeholder="Peso (kg)">
+      <input type="number" id="altura" placeholder="Altura (cm)">
+      <input type="number" id="edad" placeholder="Edad">
+      <textarea id="notas" placeholder="Notas clínicas"></textarea>
+
+      <select id="sexo">
+  <option value="hombre">Hombre</option>
+  <option value="mujer">Mujer</option>
+</select>
+
+
+<h4>Objetivo</h4>
+<select id="objetivo">
+  <option value="mantener">Mantener peso</option>
+  <option value="bajar">Bajar de peso</option>
+  <option value="subir">Subir de peso</option>
+  <option value="masa">Aumentar masa muscular</option>
+  <option value="deficit">Déficit calórico</option>
+</select>
+
+<h4>Enfermedades</h4>
+<label><input type="checkbox" value="diabetes"> Diabetes</label>
+<label><input type="checkbox" value="hipertension"> Hipertensión</label>
+
+<h4>Alergias</h4>
+<label><input type="checkbox" value="lactosa"> Sin lactosa</label>
+<label><input type="checkbox" value="gluten"> Sin gluten</label>
+
+
+      <button onclick="calcular()">Calcular</button>
+      <button onclick="guardarPaciente()">Guardar</button>
+      <button onclick="descargarPDF()">PDF</button>
+      <button class="logout" onclick="logout()">Cerrar sesión</button>
+    </div>
+
+    <!-- RESULTADO -->
+    <div class="card">
+      <h3>Resultado</h3>
+      <pre id="resultado"></pre>
+    </div>
+    <div class="card">
+  <h3>Progreso</h3>
+  <canvas id="graficaPeso"></canvas>
+</div>
+
+  </div>
+
+  <!-- PACIENTES -->
+  <div class="card">
+    <h3>Pacientes</h3>
+    <div id="listaPacientes"></div>
+  </div>
+
+</div>
+
+<!-- PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- GRAFICAS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- TU JS -->
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
